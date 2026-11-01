@@ -62,6 +62,7 @@ struct BoneGlassPanelView: View {
                 .frame(maxHeight: .infinity, alignment: .top)
                 .padding(.top, 8)
             } else if model.isOpen {
+                tapCatcher
                 if model.showing == .layer {
                     BoneLayerOutline(editor: model.layerEditor)
                 } else if !model.probing {
@@ -89,19 +90,47 @@ struct BoneGlassPanelView: View {
                 BoneMacTimelineScreen(model: model, timeline: model.macTimeline)
                 #endif
             } else {
-                Button { model.startPicking() } label: {
-                    Image(systemName: "drop.halffull")
-                        .font(.title2.bold())
-                        .foregroundStyle(.white)
-                        .frame(width: 54, height: 54)
-                        .background(Circle().fill(Color.pink.gradient))
-                        .shadow(radius: 6)
+                tapCatcher
+                VStack(spacing: 12) {
+                    #if canImport(UIKit)
+                    if model.hasLayerMap {
+                        // shows / hides the layer map; picking works either way
+                        Button { model.toggleLayerMap() } label: {
+                            Image(systemName: model.layerMapVisible ? "eye" : "eye.slash")
+                                .font(.headline.bold())
+                                .foregroundStyle(.white)
+                                .frame(width: 42, height: 42)
+                                .background(Circle().fill(Color.black.opacity(0.6)))
+                                .shadow(radius: 4)
+                        }
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.mapButtonRect = $0 }
+                        .onDisappear { model.mapButtonRect = .zero }
+                    }
+                    #endif
+                    Button { model.startPicking() } label: {
+                        Image(systemName: "drop.halffull")
+                            .font(.title2.bold())
+                            .foregroundStyle(.white)
+                            .frame(width: 54, height: 54)
+                            .background(Circle().fill(Color.pink.gradient))
+                            .shadow(radius: 6)
+                    }
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.buttonRect = $0 }
+                    .onDisappear { model.buttonRect = .zero }
                 }
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.buttonRect = $0 }
-                .onDisappear { model.buttonRect = .zero }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                 .padding(20)
             }
+        }
+    }
+
+    /// Tap-to-inspect: a tap anywhere outside the card picks what is under it.
+    @ViewBuilder private var tapCatcher: some View {
+        if model.tapToInspect {
+            Color.clear
+                .contentShape(Rectangle())
+                .ignoresSafeArea()
+                .onTapGesture(coordinateSpace: .global) { model.pick(at: $0) }
         }
     }
 

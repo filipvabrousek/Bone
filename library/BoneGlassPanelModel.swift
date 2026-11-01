@@ -70,6 +70,19 @@ final class BoneGlassPanelModel: ObservableObject {
         .grouping(.never).precision(.fractionLength(0...4))
 
     @Published var picking = false
+    /// Every tap goes to the inspector (picks what is under it) instead of the app
+    /// (BoneSystem.showInspector(tapToInspect:)). The drop button still opens the pick hint.
+    @Published var tapToInspect = false
+    /// BoneSystem.showLayerMap: the eye button above the drop shows / hides the map.
+    @Published var hasLayerMap = false
+    @Published var layerMapVisible = true
+    var layerMapToggle: ((Bool) -> Void)?
+    var mapButtonRect: CGRect = .zero
+
+    func toggleLayerMap() {
+        layerMapVisible.toggle()
+        layerMapToggle?(layerMapVisible)
+    }
     @Published var mode = BonePanelMode.auto
     /// Which card is open: the glass inputs or the layer.
     @Published var showing = BonePanelMode.glass
@@ -119,7 +132,7 @@ final class BoneGlassPanelModel: ObservableObject {
     /// The app's own windows (everything but the panel), back to front.
     var appWindows: [BonePlatformWindow] {
         #if canImport(UIKit)
-        return (scene?.windows ?? []).filter { $0 !== panelWindow && !$0.isHidden }
+        return (scene?.windows ?? []).filter { $0 !== panelWindow && !$0.isHidden && !($0 is BoneLayerMapWindow) }
             .sorted { $0.windowLevel.rawValue < $1.windowLevel.rawValue }
         #else
         return appWindow.map { [$0] } ?? []
@@ -129,7 +142,7 @@ final class BoneGlassPanelModel: ObservableObject {
 
     /// Points the overlay window takes the touch / mouse at (everything else goes to the app).
     func takesPoint(_ point: CGPoint) -> Bool {
-        picking || exploded || buttonRect.contains(point) || cardRect.contains(point)
+        picking || exploded || (tapToInspect && !timelineOpen) || buttonRect.contains(point) || mapButtonRect.contains(point) || cardRect.contains(point)
             || timelineRect.contains(point) || timelineCovers
     }
 
@@ -228,6 +241,17 @@ final class BoneGlassPanelModel: ObservableObject {
         for w in appWindows {
             guard let root = BoneWindows.root(w) else { continue }
             for l in BoneGlassLayers.glassLayers(in: root) {
+                #if canImport(UIKit)
+                // A glass group's backdrop covers the screen; it is hit where its member views are.
+                let members = BoneSystem.memberViews(of: l)
+                if !members.isEmpty {
+                    for m in members where !m.isHidden && m.window != nil {
+                        let f = BoneGlassLayers.screenFrame(of: m.layer, in: m.window!)
+                        if f.width > 1, f.height > 1 { out.append((layer: l, frame: f, window: w)) }
+                    }
+                    continue
+                }
+                #endif
                 let f = BoneWindows.frame(of: l, in: w)
                 if f.width > 1, f.height > 1 { out.append((layer: l, frame: f, window: w)) }
             }
@@ -284,7 +308,7 @@ final class BoneGlassPanelModel: ObservableObject {
 
     private func showGlass(_ hit: (layer: CALayer, frame: CGRect, window: BonePlatformWindow)) {
         showing = .glass
-        select(hit.layer, in: hit.window)
+        select(hit.layer, in: hit.window, frame: hit.frame)   // a glass group's member, not its backdrop
     }
 
     private func showLayer(_ hit: (layer: CALayer, frame: CGRect, window: BonePlatformWindow)) {
@@ -395,9 +419,36 @@ final class BoneGlassPanelModel: ObservableObject {
     }
 
     private func open() {
+        placeCard()
         isOpen = true
         rememberKeyWindow()
         panelWindow?.makeKey()
+    }
+
+    /// Where the selected glass is: for a glass group the member view nearest the pick (the
+    /// group's own backdrop covers the whole screen), otherwise the glass layer itself.
+    private func trackedFrame(of glass: CALayer, in win: BonePlatformWindow) -> CGRect {
+        #if canImport(UIKit)
+        let members = BoneSystem.memberViews(of: glass).compactMap { m -> CGRect? in
+            guard let w = m.window, !m.isHidden else { return nil }
+            return BoneGlassLayers.screenFrame(of: m.layer, in: w)
+        }
+        func distance(_ r: CGRect) -> CGFloat { hypot(r.midX - center.x, r.midY - center.y) }
+        if let nearest = members.min(by: { distance($0) < distance($1) }) { return nearest }
+        #endif
+        return BoneWindows.frame(of: glass, in: win)
+    }
+
+    /// The card goes on the other half of the screen from what it edits, so it never covers it.
+    private func placeCard() {
+        let target = showing == .layer ? layerEditor.frame : selection
+        #if canImport(UIKit)
+        let height = panelWindow?.bounds.height ?? 0
+        #else
+        let height = panelWindow?.frame.height ?? 0
+        #endif
+        guard !target.isNull, height > 0 else { return }
+        atTop = target.midY > height / 2
     }
 
     func rememberKeyWindow() {
@@ -409,12 +460,12 @@ final class BoneGlassPanelModel: ObservableObject {
         if !isOpen { previousKey?.makeKey() }
     }
 
-    func select(_ glass: CALayer, in window: BonePlatformWindow) {
+    func select(_ glass: CALayer, in window: BonePlatformWindow, frame picked: CGRect? = nil) {
         let el = BoneGlassLayers.element(of: glass)
         element = el
         elementWindow = window
         filters = BoneGlassLayers.filterRefs(inElement: el)
-        let frame = BoneWindows.frame(of: glass, in: window)
+        let frame = picked ?? BoneWindows.frame(of: glass, in: window)
         center = CGPoint(x: frame.midX, y: frame.midY)
         selection = frame
         snapshots = [:]
@@ -462,7 +513,7 @@ final class BoneGlassPanelModel: ObservableObject {
             }
         }
         if let glass = filters.first?.layer, let win = elementWindow {
-            let f = BoneWindows.frame(of: glass, in: win)
+            let f = trackedFrame(of: glass, in: win)
             if f != selection {
                 selection = f
                 center = CGPoint(x: f.midX, y: f.midY)

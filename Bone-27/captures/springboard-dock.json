@@ -1,0 +1,11 @@
+{
+  "glassBackground": {
+    "innerRefractionAmount": -180,
+    "innerRefractionHeight": 45,
+    "refractionOpacity": 1,
+    "aberrationAmount": 14,
+    "aberrationHeight": 30,
+    "keyFillHighlightAmount": 1.2,
+    "blurRadius": 0
+  }
+}

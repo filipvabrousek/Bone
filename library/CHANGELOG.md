@@ -9,7 +9,32 @@ Research / simulator use only – Bone uses private API and never belongs in an 
 
 ## Unreleased
 
-Nothing yet.
+### Added
+- `BoneSystem` (`BoneSystem.swift`, iOS): glass dump and tuning over every window of the process,
+  for processes without a SwiftUI view to modify – `dumpGlass(_:)`, `dumpGlassInputs(_:owner:only:)`,
+  `tune(_:owner:log:)`, `tune(file:owner:log:)`, `stopTuning()`, `windows`. `owner` also matches the
+  views an iOS 27 glass group draws for (`GlassPair.view` and its superviews), so the SpringBoard
+  dock is `owner: "SBDockView"`.
+- `BoneSystem.tuneLayers(_:owner:)` and `tuneLayers(file:owner:)`: `.tuneLayers` for any view in the
+  process, by class-name substring, with a JSON form (`"self"` plus sublayer class fragments,
+  `LayerProperty` keys, hex colours, `BoneFilter` lists) re-read on change. `BoneSystem.views(_:)`.
+- `BoneSystem.showInspector()` (the `.boneInspector()` panel over a process without SwiftUI views) and
+  `showLayerMap(labels:interval:)` / `hideLayerMap()` (every layer outlined and labelled, touch-through).
+- `showInspector(tapToInspect:)`: every tap picks what is under it instead of reaching the process.
+- Layer map on/off without losing picking: an eye button above the inspector's drop,
+  `showLayerMap(visible:)` and `setLayerMapVisible(_:)`.
+
+### Changed
+- Inspector picking: a glass group (iOS 27 merges neighbouring glass into one full-screen backdrop) is
+  hit where the views it draws for are, not across the whole screen; empty transparent leaf layers
+  (no contents, background, border or drawing class) are no longer pickable. The layer map's window
+  is never picked or shown in 3D.
+- The inspector card opens on the other half of the screen from what it edits (it used to cover the
+  SpringBoard dock), and a glass group's outline follows the member view that was picked.
+- `tools/springboard/`: `build.sh` (library + loader → `BoneSpringBoard.dylib`) and `inject.sh`
+  (loads it into the booted simulator's SpringBoard via `DYLD_INSERT_LIBRARIES`). Simulator only.
+- The timeline bar steps and records the Dynamic Island's expand inside the simulator's SpringBoard
+  (`BONE_ANIMLOG=1`, command file `captures/springboard-clock.txt`); see `docs/system.md`.
 
 ## 2026-10-12
 

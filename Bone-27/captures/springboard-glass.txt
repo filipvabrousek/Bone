@@ -1,0 +1,92 @@
+com.apple.springboard pid 46008, iOS 27.0
+
+SBHomeScreenWindow level=-2 hidden=false
+  filters: glassBackground, vibrantColorMatrix
+  glass for:
+    UIView  (830, 8, 164×164)
+    SBHTouchPassThroughView  (830, 8, 164×164)
+    SBHTouchPassThroughView  (830, 8, 164×178)
+    _SBHLibraryPodIconView  (830, 8, 164×178)
+    _SBHLibraryPodIconListView  (804, 0, 402×192)
+    BSUIScrollView  (804, 0, 402×874)
+    UIView  (804, 0, 402×874)
+    SBHLibraryPodFolderView  (804, 0, 402×874)
+  glass for:
+    UIView  (1015, 8, 164×164)
+    SBHTouchPassThroughView  (1015, 8, 164×164)
+    SBHTouchPassThroughView  (1015, 8, 164×178)
+    _SBHLibraryPodIconView  (1015, 8, 164×178)
+    _SBHLibraryPodIconListView  (804, 0, 402×192)
+    BSUIScrollView  (804, 0, 402×874)
+    UIView  (804, 0, 402×874)
+    SBHLibraryPodFolderView  (804, 0, 402×874)
+  drawn by:
+    UIKit.UISDFBackdropView  (804, 0, 402×874)
+    UIKit._UIMaterialDefinitionView  (804, 0, 402×874)
+    _TtC5UIKitP33_0A8B4DB961B57EBA158E8356A5AC0B1F19GlassGroupLayerView  (804, 0, 402×874)
+    UIKit._GlassGroupView  (804, 0, 402×874)
+    SBHLibraryPodFolderView  (804, 0, 402×874)
+    SBFolderContainerView  (804, 0, 402×874)
+    SBFolderContainerView  (804, 0, 402×874)
+    UIView  (804, 0, 402×874)
+
+SBHomeScreenWindow level=-2 hidden=false
+  filters: glassBackground, vibrantColorMatrix
+  glass for:
+    SBHSearchTextField  (830, 90, 350×48)
+    SBHSearchBar  (804, 0, 402×162)
+    UIView  (804, 0, 402×874)
+    SBFFocusIsolationView  (804, 0, 402×874)
+    _SBRootFolderLayoutWrapperView  (804, 0, 402×874)
+    SBIconScrollView  (0, 0, 402×874)
+    UIView  (0, 0, 402×874)
+    SBRootFolderView  (0, 0, 402×874)
+  drawn by:
+    UIKit.UISDFBackdropView  (804, 0, 402×162)
+    UIKit._UIMaterialDefinitionView  (804, 0, 402×162)
+    _TtC5UIKitP33_0A8B4DB961B57EBA158E8356A5AC0B1F19GlassGroupLayerView  (804, 0, 402×162)
+    UIKit._GlassGroupView  (804, 0, 402×162)
+    SBHSearchBar  (804, 0, 402×162)
+    UIView  (804, 0, 402×874)
+    SBFFocusIsolationView  (804, 0, 402×874)
+    _SBRootFolderLayoutWrapperView  (804, 0, 402×874)
+
+SBHomeScreenWindow level=-2 hidden=false
+  filters: glassBackground, vibrantColorMatrix
+  glass for:
+    _UIPageControlContentView  (162, 703, 78×30)
+    SBIconListPageControl  (162, 703, 78×30)
+    SBFolderScrollAccessoryView  (162, 690, 78×56)
+    UIView  (0, 0, 402×874)
+    SBRootFolderView  (0, 0, 402×874)
+    SBFolderContainerView  (0, 0, 402×874)
+    SBIconContentView  (0, 0, 402×874)
+    SBHomeScreenView  (0, 0, 402×874)
+  drawn by:
+    UIKit.UISDFBackdropView  (0, 0, 402×874)
+    UIKit._UIMaterialDefinitionView  (0, 0, 402×874)
+    _TtC5UIKitP33_0A8B4DB961B57EBA158E8356A5AC0B1F19GlassGroupLayerView  (0, 0, 402×874)
+    UIKit._GlassGroupView  (0, 0, 402×874)
+    SBIconContentView  (0, 0, 402×874)
+    SBHomeScreenView  (0, 0, 402×874)
+    SBHomeScreenWindow  (0, 0, 402×874)
+
+SBHomeScreenWindow level=-2 hidden=false
+  filters: glassBackground, vibrantColorMatrix
+  glass for:
+    UIView  (17, 753, 368×103)
+    SBDockView  (0, 753, 402×120)
+    UIView  (0, 0, 402×874)
+    SBRootFolderView  (0, 0, 402×874)
+    SBFolderContainerView  (0, 0, 402×874)
+    SBIconContentView  (0, 0, 402×874)
+    SBHomeScreenView  (0, 0, 402×874)
+    SBHomeScreenWindow  (0, 0, 402×874)
+  drawn by:
+    UIKit.UISDFBackdropView  (0, 0, 402×874)
+    UIKit._UIMaterialDefinitionView  (0, 0, 402×874)
+    _TtC5UIKitP33_0A8B4DB961B57EBA158E8356A5AC0B1F19GlassGroupLayerView  (0, 0, 402×874)
+    UIKit._GlassGroupView  (0, 0, 402×874)
+    SBIconContentView  (0, 0, 402×874)
+    SBHomeScreenView  (0, 0, 402×874)
+    SBHomeScreenWindow  (0, 0, 402×874)

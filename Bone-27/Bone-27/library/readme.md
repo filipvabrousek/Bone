@@ -28,6 +28,7 @@ animates the glass.
 | 3D exploded view (in the inspector) | ✓ | | | |
 | Timeline bar (in the inspector) | ✓ | | | ✓ |
 | `.morphTimeline` · `.morphScrubber` · `.dumpMorph` · `.liquidMorph` · `.glassFlex` | ✓ | | | |
+| `BoneSystem` (SpringBoard, simulator) | ✓ | | | |
 
 Built with Xcode 27; tested on iOS 27 (simulator and iPhone 14 Pro), watchOS 27 (simulator), visionOS 27 and macOS.
 
@@ -43,6 +44,7 @@ Built with Xcode 27; tested on iOS 27 (simulator and iPhone 14 Pro), watchOS 27 
 | `.morphTimeline()` · `.morphScrubber()` · `.dumpMorph(_:)` | pause, step, scrub and dump the Liquid Glass morphs | [timeline](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/timeline.md) |
 | `.liquidMorph(to:isPresented:)` | Apple's glass morph between any two views | [liquid morph](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/liquid-morph.md) |
 | `.glassFlex(stretch:follow:)` | the glass button's press and drag stretch, much further | [glass stretch](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/glass-stretch.md) |
+| `BoneSystem` | glass dump and tuning in SpringBoard and other system processes (simulator) | [system](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/system.md) |
 
 Full documentation: [Bone-27/docs](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/index.md).
 What changed: [CHANGELOG.md](CHANGELOG.md).

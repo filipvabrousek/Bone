@@ -81,13 +81,23 @@ final class BoneLayerEditor: ObservableObject {
     // MARK: Picking
 
     /// Visible layers without sublayers, back to front, in every window but the panel's.
+    /// Empty transparent leaves (SpringBoard has full-screen ones in its top windows) are never
+    /// what a tap means. SwiftUI's CGDrawingLayer can have no `contents`, so classes count too.
+    static func drawsSomething(_ l: CALayer) -> Bool {
+        if l.contents != nil || l.borderWidth > 0 { return true }
+        if let bg = l.backgroundColor, bg.alpha > 0.01 { return true }
+        if l is CAShapeLayer || l is CATextLayer || l is CAGradientLayer { return true }
+        let n = String(describing: type(of: l))
+        return ["Drawing", "Shape", "Gradient", "Backdrop", "SDF", "Portal", "GainMap", "Text", "Image"].contains { n.contains($0) }
+    }
+
     static func leaves(in windows: [BonePlatformWindow]) -> [(layer: CALayer, frame: CGRect, window: BonePlatformWindow)] {
         var out: [(layer: CALayer, frame: CGRect, window: BonePlatformWindow)] = []
         for w in windows {
             guard let root = BoneWindows.root(w) else { continue }
             func walk(_ l: CALayer) {
                 guard !l.isHidden, l.opacity > 0.01, !(l.delegate is BonePanelAnchorView) else { return }
-                if l !== root, LayerTarget.leaves.matches(l) {
+                if l !== root, LayerTarget.leaves.matches(l), drawsSomething(l) {
                     let f = BoneWindows.frame(of: l, in: w)
                     if f.width > 1, f.height > 1 { out.append((layer: l, frame: f, window: w)) }
                 }

@@ -20,6 +20,7 @@ re-drives the system's own Liquid Glass – in place, not a reimplementation.
 | [Timeline and morphs](timeline.md) | timeline bar, `.morphTimeline()`, `.morphScrubber()`, `.dumpMorph(_:)` |
 | [Liquid morph](liquid-morph.md) | `.liquidMorph(to:isPresented:)` |
 | [Glass stretch](glass-stretch.md) | `.glassFlex(stretch:follow:)` |
+| [SpringBoard and system processes](system.md) | `BoneSystem.dumpGlass`, `BoneSystem.tune(owner:)`, simulator injection |
 
 Changes over time: [library changelog](../Bone-27/library/CHANGELOG.md).
 
