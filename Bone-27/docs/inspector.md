@@ -41,6 +41,13 @@ Tap any element and edit the layer SwiftUI drew it into – sliders, colours, bl
 controls, ↑/↓ to the parent or a sublayer. Copy Swift gives the matching
 [`.tuneLayers`](layers.md) line.
 
+### State
+
+The **State** button in the pick hint lists every `@State` of the app's views on screen with its
+value – toggle, number, text, colour or enum picker by type – and edits it live through SwiftUI's own
+`State` setter. `.stateInspector()` opens the inspector with the card already open. See
+[AttributeGraph and the State card](attributegraph.md).
+
 ### Timeline
 
 The **Timeline** button in the pick hint opens the timeline bar – see

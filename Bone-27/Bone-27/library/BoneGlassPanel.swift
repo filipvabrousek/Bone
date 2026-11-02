@@ -14,6 +14,7 @@
 //
 //  Layer mode  (switch in the pick hint): tap ANY element and edit its CALayer –
 //              see BoneLayerPanel.swift / .tuneLayers.
+//  State       (pick hint) every @State of the views on screen, editable – BoneStatePanel.swift.
 //  Probe       runs .probeGlass on the picked glass; inputs it finds live are added.
 //  Copy Swift  .tune([...]) code for the current changes, on the clipboard.
 //  Save JSON   captures/glass-panel.json – load it with .tune(file: "glass-panel.json"),
@@ -40,15 +41,18 @@ import AppKit
 extension View {
 
     /// Adds the Liquid Glass panel: a floating button that edits any glass on screen.
+    /// BoneGraphAnchor finds the app's AttributeGraph for the State card (BoneGraph.swift).
     public func glassPanel() -> some View {
         #if os(macOS)
         // the timeline's speed: animations started in here run slower (BoneMacTimeline.swift)
         background(BoneGlassPanelAnchor())
+            .background(BoneGraphAnchor())
             .transaction { t in
                 if BoneMacClock.speed != 1, let a = t.animation { t.animation = a.speed(BoneMacClock.speed) }
             }
         #else
         background(BoneGlassPanelAnchor())
+            .background(BoneGraphAnchor())
         #endif
     }
 

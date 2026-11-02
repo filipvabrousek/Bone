@@ -80,6 +80,7 @@ row:
 | `-liquid` | only the `.liquidMorph` row (`-autotoggle` flips it every 3 s) |
 | `-flex` | stock vs `.glassFlex` buttons |
 | `-list` | a `List` + `NavigationStack` with controls, glass in rows and toolbar glass |
+| `-state` | one `@State` of every kind, the inspector's State card open |
 | `-layers` | `.tuneLayers` on text, symbols and gradients |
 | `-probe` | runs `.probeGlass` on a glass button |
 

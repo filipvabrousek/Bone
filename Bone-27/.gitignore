@@ -8,3 +8,6 @@ build/
 # Swift package
 .build/
 .swiftpm/
+
+# tools/agspike: the project is generated from project.yml (xcodegen)
+tools/agspike/AGSpike.xcodeproj/

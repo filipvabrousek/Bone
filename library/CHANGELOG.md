@@ -7,9 +7,17 @@ entries are grouped by date; commit links point to
 
 Research / simulator use only – Bone uses private API and never belongs in an App Store build.
 
-## Unreleased
+## 2026-11-02
 
 ### Added
+- State card in the inspector (pick hint → State; `.stateInspector()` opens it): every `@State` of
+  the app's views on screen with its value, re-read once a second, and edited live – toggle, number,
+  text, colour, enum picker; other types read-only; SwiftUI's own views behind a switch. Edits go
+  through SwiftUI's `State` setter. The views are found through SwiftUI's AttributeGraph
+  (`BoneGraph.swift`, `BoneStatePanel.swift`); the `@State` macro's `LazyState` storage (iOS 27 SDK)
+  and `State` are both read. See `docs/attributegraph.md`. Demo: `-state`.
+- `tools/agspike`: the AttributeGraph spike behind it – the graph found through a
+  `DynamicProperty`, the environment and `@State` written through the graph, what does not work.
 - `BoneSystem` (`BoneSystem.swift`, iOS): glass dump and tuning over every window of the process,
   for processes without a SwiftUI view to modify – `dumpGlass(_:)`, `dumpGlassInputs(_:owner:only:)`,
   `tune(_:owner:log:)`, `tune(file:owner:log:)`, `stopTuning()`, `windows`. `owner` also matches the
@@ -25,6 +33,8 @@ Research / simulator use only – Bone uses private API and never belongs in an 
   `showLayerMap(visible:)` and `setLayerMapVisible(_:)`.
 
 ### Changed
+- Pick hint: 3D, Timeline and State on one row and Cancel below it when they do not fit beside it
+  (labels no longer wrap mid-word on an iPhone).
 - Inspector picking: a glass group (iOS 27 merges neighbouring glass into one full-screen backdrop) is
   hit where the views it draws for are, not across the whole screen; empty transparent leaf layers
   (no contents, background, border or drawing class) are no longer pickable. The layer map's window

@@ -4,8 +4,8 @@
 //
 //  The inspector's views: the drop button, the pick hint, the glass card with
 //  one row per input, and the 4×5 colour-matrix editor. The layer card is in
-//  BoneLayerPanel.swift, the timeline bars in BoneTimeline.swift and
-//  BoneMacTimeline.swift.
+//  BoneLayerPanel.swift, the State card in BoneStatePanel.swift, the timeline
+//  bars in BoneTimeline.swift and BoneMacTimeline.swift.
 //
 
 #if DEBUG   // Bone is private API: it compiles to nothing outside Debug builds
@@ -45,16 +45,13 @@ struct BoneGlassPanelView: View {
                     .frame(width: 270)
                     .onChange(of: model.mode) { model.refreshOutlines() }
                     Text(model.status).font(.callout.bold())
-                    HStack {
-                        #if canImport(UIKit)
-                        Button { model.openExploded() } label: { Label("3D", systemImage: "square.3.layers.3d") }
-                            .buttonStyle(.bordered)
-                        #endif
-                        #if (canImport(UIKit) && !os(visionOS)) || os(macOS)
-                        Button { model.openTimeline() } label: { Label("Timeline", systemImage: "timeline.selection") }
-                            .buttonStyle(.bordered)
-                        #endif
-                        Button("Cancel") { model.cancelPicking() }.buttonStyle(.borderedProminent).tint(.pink)
+                    // one row where it fits (iPad, Mac), else the tools above Cancel
+                    ViewThatFits(in: .horizontal) {
+                        HStack { tools; cancel }
+                        VStack(spacing: 8) {
+                            HStack { tools }
+                            cancel
+                        }
                     }
                 }
                 .padding(14)
@@ -77,6 +74,17 @@ struct BoneGlassPanelView: View {
                             BoneGlassCard(model: model)
                         }
                     }
+                        .containerRelativeFrame(.vertical) { h, _ in h * 0.46 }
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.cardRect = $0 }
+                        .onDisappear { model.cardRect = .zero }
+                    if model.atTop { Spacer(minLength: 0) }
+                }
+                .padding(.horizontal, 8)
+            } else if model.stateOpen {
+                // no tap catcher: the app stays usable around the card, and the card follows it
+                VStack(spacing: 0) {
+                    if !model.atTop { Spacer(minLength: 0) }
+                    BoneStateCard(model: model, state: model.stateInspector)
                         .containerRelativeFrame(.vertical) { h, _ in h * 0.46 }
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.cardRect = $0 }
                         .onDisappear { model.cardRect = .zero }
@@ -122,6 +130,27 @@ struct BoneGlassPanelView: View {
                 .padding(20)
             }
         }
+    }
+
+    /// The pick hint's buttons besides Cancel.
+    @ViewBuilder private var tools: some View {
+        #if canImport(UIKit)
+        Button { model.openExploded() } label: { Label("3D", systemImage: "square.3.layers.3d").lineLimit(1) }
+            .buttonStyle(.bordered)
+            .fixedSize()
+        #endif
+        #if (canImport(UIKit) && !os(visionOS)) || os(macOS)
+        Button { model.openTimeline() } label: { Label("Timeline", systemImage: "timeline.selection").lineLimit(1) }
+            .buttonStyle(.bordered)
+            .fixedSize()
+        #endif
+        Button { model.openState() } label: { Label("State", systemImage: "switch.2").lineLimit(1) }
+            .buttonStyle(.bordered)
+            .fixedSize()
+    }
+
+    private var cancel: some View {
+        Button("Cancel") { model.cancelPicking() }.buttonStyle(.borderedProminent).tint(.pink).fixedSize()
     }
 
     /// Tap-to-inspect: a tap anywhere outside the card picks what is under it.

@@ -36,6 +36,7 @@ struct PublicAPITests {
             AnyView(Text("Hi").dumpShaders("shaders.txt", matching: "glass")),
             AnyView(Text("App").boneInspector()),
             AnyView(Text("App").glassPanel()),
+            AnyView(Text("App").stateInspector()),
         ]
         #if os(iOS)
         views += [

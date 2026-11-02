@@ -16,6 +16,7 @@ re-drives the system's own Liquid Glass – in place, not a reimplementation.
 | [Hierarchy dumps](hierarchy.md) | `.bone(into:)`, `.bone3D(into:)`, `.bone3DFrom(_:)`, cross-OS diffing |
 | [Glass tuning](glass-tuning.md) | `.tune(_:)`, `.dumpGlass(_:)`, `.dumpShaders(_:)`, `.probeGlass(_:)` |
 | [Inspector and 3D](inspector.md) | `.boneInspector()` / `.glassPanel()`, the 3D exploded view |
+| [AttributeGraph and the State card](attributegraph.md) | `.stateInspector()`, every `@State` on screen, editable; what writing to SwiftUI's graph does |
 | [Layers of any view](layers.md) | `.tuneLayers(_:where:)`, `.dumpLayers(_:)` |
 | [Timeline and morphs](timeline.md) | timeline bar, `.morphTimeline()`, `.morphScrubber()`, `.dumpMorph(_:)` |
 | [Liquid morph](liquid-morph.md) | `.liquidMorph(to:isPresented:)` |

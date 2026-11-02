@@ -102,6 +102,9 @@ final class BoneGlassPanelModel: ObservableObject {
     #elseif os(macOS)
     let macTimeline = BoneMacTimeline()
     #endif
+    /// State card (BoneStatePanel.swift): every @State on screen, editable.
+    @Published var stateOpen = false
+    let stateInspector = BoneStateInspector()
     @Published var isOpen = false
     @Published var probing = false
     @Published var atTop = false
@@ -233,6 +236,24 @@ final class BoneGlassPanelModel: ObservableObject {
         timelineRect = .zero
     }
     #endif
+
+    // MARK: State
+
+    func openState() {
+        picking = false
+        code = nil
+        stateOpen = true
+        stateInspector.open()
+        rememberKeyWindow()
+        panelWindow?.makeKey()       // text fields and steppers need a key window
+    }
+
+    func closeState() {
+        stateInspector.close()
+        stateOpen = false
+        cardRect = .zero
+        previousKey?.makeKey()
+    }
 
     // MARK: Picking
 

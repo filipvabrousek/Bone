@@ -56,6 +56,7 @@ sublayers and superclasses.
 | `.dumpGlass(_:)` · `.dumpShaders(_:)` | glass inputs and the glass shaders' own uniforms | [Glass tuning](Bone-27/docs/glass-tuning.md) |
 | `.probeGlass(_:)` | which glass inputs really change the pixels | [Glass tuning](Bone-27/docs/glass-tuning.md) |
 | `.boneInspector()` | tap any glass or layer and edit it live; 3D exploded view | [Inspector and 3D](Bone-27/docs/inspector.md) |
+| `.stateInspector()` | every `@State` of the views on screen, edited live (through SwiftUI's AttributeGraph) | [AttributeGraph and the State card](Bone-27/docs/attributegraph.md) |
 | `.tuneLayers(_:where:)` · `.dumpLayers(_:)` | filters, blend modes, transforms on the layers of any view | [Layers](Bone-27/docs/layers.md) |
 | `.morphTimeline()` · `.morphScrubber()` · `.dumpMorph(_:)` | pause, step, scrub and dump the Liquid Glass morphs | [Timeline and morphs](Bone-27/docs/timeline.md) |
 | `.liquidMorph(to:isPresented:)` | Apple's glass morph between any two views | [Liquid morph](Bone-27/docs/liquid-morph.md) |
@@ -76,6 +77,7 @@ sublayers and superclasses.
 | `.boneInspector()` | ✓ | | | ✓ |
 | 3D exploded view (in the inspector) | ✓ | | | |
 | Timeline bar (in the inspector) | ✓ | | | ✓ |
+| State card (in the inspector) · `.stateInspector()` | ✓ | | | |
 | `.morphTimeline` · `.morphScrubber` · `.dumpMorph` · `.liquidMorph` · `.glassFlex` | ✓ | | | |
 
 Built with Xcode 27; tested on iOS 27 (simulator and iPhone 14 Pro), watchOS 27 (simulator), visionOS 27 and macOS. Details in [Getting started](Bone-27/docs/getting-started.md#platforms).

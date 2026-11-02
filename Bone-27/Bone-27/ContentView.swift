@@ -42,7 +42,11 @@ struct ContentView: View {
         //   -menu    only the glass Menu (also first on the default screen), timeline bar open
         //   -liquid  only the .liquidMorph(to:isPresented:) row (add -autotoggle to flip it every 3 s)
         //   -flex    only the stock vs .glassFlex(stretch:follow:) row: press, hold, drag
-        if CommandLine.arguments.contains("-flex") {
+        //   -state   @State of every kind – edit it in the inspector's State card (pink drop → State)
+        if CommandLine.arguments.contains("-state") {
+            StateDemo()
+                .stateInspector()   // the inspector with its State card open
+        } else if CommandLine.arguments.contains("-flex") {
             GlassFlexDemo()
         } else if CommandLine.arguments.contains("-liquid") {
             LiquidMorphDemo()
@@ -154,6 +158,37 @@ struct ListDemo: View {
                 Button {} label: { Image(systemName: "plus") }
             }
         }
+    }
+}
+
+/// @State of every kind the inspector's State card edits (pink drop → State): change a
+/// value in the card and the view follows; use the controls here and the card follows.
+/// `tags` has no editor – the card shows it read-only.
+struct StateDemo: View {
+    enum Mood: String, CaseIterable { case calm, busy, wild }
+    @State private var count = 3
+    @State private var level = 0.4
+    @State private var on = true
+    @State private var name = "Bone"
+    @State private var mood = Mood.calm
+    @State private var tint = Color.pink
+    @State private var tags = ["glass", "layers"]
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Text("\(name) · \(count)").font(.largeTitle.bold()).foregroundStyle(tint)
+            Stepper("count \(count)", value: $count)
+            Slider(value: $level)
+            Toggle("on", isOn: $on)
+            Picker("mood", selection: $mood) {
+                ForEach(Mood.allCases, id: \.self) { Text($0.rawValue) }
+            }
+            .pickerStyle(.segmented)
+            Text(tags.joined(separator: " · ")).font(.callout).foregroundStyle(.secondary)
+        }
+        .padding(28)
+        .opacity(on ? 1 : 0.35)
+        .scaleEffect(0.8 + level * 0.4)
     }
 }
 

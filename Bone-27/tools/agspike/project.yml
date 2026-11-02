@@ -1,0 +1,17 @@
+name: AGSpike
+options:
+  deploymentTarget:
+    iOS: "27.0"
+targets:
+  AGSpike:
+    type: application
+    platform: iOS
+    sources: [AGSpike]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.bone.agspike
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_OBJC_BRIDGING_HEADER: AGSpike/Bridge.h
