@@ -162,6 +162,17 @@ public enum BoneCapture {
 
     // MARK: Private-selector helpers (debug introspection)
 
+    /// The object a getter of an Objective-C class returns, or nil when there is no such method
+    /// or it returns something else.
+    static func privateObject(_ obj: NSObject, _ selectorName: String) -> NSObject? {
+        let sel = NSSelectorFromString(selectorName)
+        guard let m = class_getInstanceMethod(type(of: obj), sel) else { return nil }
+        let returns = method_copyReturnType(m)
+        defer { free(returns) }
+        guard returns.pointee == CChar(UInt8(ascii: "@")) else { return nil }
+        return obj.perform(sel)?.takeUnretainedValue() as? NSObject
+    }
+
     static func privateString(_ obj: NSObject, _ selectorName: String) -> String? {
         let sel = NSSelectorFromString(selectorName)
         guard obj.responds(to: sel) else { return nil }

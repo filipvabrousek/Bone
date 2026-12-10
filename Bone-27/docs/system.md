@@ -5,6 +5,7 @@ the process it runs in. Its purpose is the processes Bone cannot reach from an a
 SpringBoard, which draws the dock, the home screen, Control Center and the Dynamic Island.
 
 ```swift
+BoneSystem.dump("springboard.json")                                   // the whole view tree, or .txt
 BoneSystem.dumpGlass("springboard-glass.txt")                         // every glass and whose it is
 BoneSystem.dumpGlassInputs("dock.txt", owner: "SBDockView")           // all inputs, as .dumpGlass
 BoneSystem.tune(file: "springboard-dock.json", owner: "SBDockView")   // live JSON, as .tune(file:)
@@ -40,6 +41,28 @@ the variable is set; outside SpringBoard it does nothing.
 *Stock dock (top) and with `innerRefractionAmount −180`, `innerRefractionHeight 45`,
 `refractionOpacity 1`, `aberrationAmount 14`, `aberrationHeight 30`, `keyFillHighlightAmount 1.2`,
 `blurRadius 0` (bottom), iOS 27.0 simulator.*
+
+## The whole view tree
+
+`BoneSystem.dump(_:owner:ivars:)` writes every window of every scene, hidden ones included, with
+all their views and layers: JSON when the name ends in `.json`, else an indented outline. Each node
+has its class, frame (in the parent and in the window), view controller, text, icon name, colour,
+filters with their inputs, and animations. `owner: "SBDockView"` keeps one part.
+
+With Bone in SpringBoard, dump at any moment – the files go to `captures/springboard-views.txt`
+and `.json`:
+
+```sh
+BONE_UI=0 BONE_TUNE=0 tools/springboard/inject.sh      # SpringBoard as it is: no panel, no tuning
+xcrun simctl spawn booted notifyutil -p bone.dump       # bone.dump.ivars adds every ivar (15 MB)
+```
+
+With several simulators booted, `DEV=<udid>` picks the one to inject (and replaces `booted`).
+
+What it cannot see: widgets, Live Activities and apps are drawn by other processes. They end in a
+layer host, marked `← another process, context …` (`hostedContext` in JSON). SwiftUI shows up as
+the views and layers it became. `ivars` reads raw memory and can crash the process; it did not in
+SpringBoard on iOS 27.1.
 
 ## Inspector and layer map
 

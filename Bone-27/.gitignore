@@ -11,3 +11,6 @@ build/
 
 # tools/agspike: the project is generated from project.yml (xcodegen)
 tools/agspike/AGSpike.xcodeproj/
+# tools/widgetspike: likewise
+tools/widgetspike/WidgetSpike.xcodeproj/
+tools/widgetspike/Widgets/Info.plist

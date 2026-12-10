@@ -7,6 +7,22 @@ entries are grouped by date; commit links point to
 
 Research / simulator use only – Bone uses private API and never belongs in an App Store build.
 
+## 2026-12-10
+
+### Added
+- `BoneWidget` (`BoneWidget.swift`, iOS): Liquid Glass behind your own widgets on the default Home
+  Screen – `BoneWidget.background(["Kind": .clear])` or `.background(.blurred)`, called from the
+  widget extension. See `docs/widgets.md`; test widgets in `tools/widgetspike`.
+- `BoneSystem.dump(_:owner:ivars:)` (`BoneSystemDump.swift`): the whole view and layer tree of the
+  process, every window of every scene, as text or JSON. In SpringBoard it runs on the Darwin
+  notification `bone.dump`. See `docs/system.md`.
+- `BONE_TUNE=0` for `tools/springboard/inject.sh`: no tuning, SpringBoard looks stock.
+
+### Fixed
+- `tools/springboard/inject.sh` restarts only the chosen simulator's SpringBoard, not those of all
+  booted simulators.
+- `tools/springboard/build.sh` works when called by a relative path.
+
 ## 2026-11-02
 
 ### Added

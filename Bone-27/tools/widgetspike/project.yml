@@ -1,0 +1,41 @@
+name: WidgetSpike
+options:
+  deploymentTarget:
+    iOS: "27.0"
+packages:
+  Bone:
+    path: ../..
+targets:
+  WidgetSpike:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - target: WidgetSpikeWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.bone.widgetspike
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  WidgetSpikeWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets]
+    dependencies:
+      - package: Bone
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Bone widgets
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.bone.widgetspike.widgets
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
