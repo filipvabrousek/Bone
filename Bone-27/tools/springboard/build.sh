@@ -1,8 +1,8 @@
 #!/bin/zsh
 # Builds BoneSpringBoard.dylib: the whole Bone library + Loader.swift, iOS simulator, Debug.
 set -e
+LIB="${0:A:h:h:h}/Bone-27/library"   # before the cd: $0 can be relative
 cd "${0:A:h}"
-LIB="${0:A:h:h:h}/Bone-27/library"
 SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
 T=arm64-apple-ios27.0-simulator
 mkdir -p build

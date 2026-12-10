@@ -30,6 +30,7 @@ animates the glass.
 | State card (in the inspector) · `.stateInspector()` | ✓ | | | |
 | `.morphTimeline` · `.morphScrubber` · `.dumpMorph` · `.liquidMorph` · `.glassFlex` | ✓ | | | |
 | `BoneSystem` (SpringBoard, simulator) | ✓ | | | |
+| `BoneWidget` (in a widget extension) | ✓ | | | |
 
 Built with Xcode 27; tested on iOS 27 (simulator and iPhone 14 Pro), watchOS 27 (simulator), visionOS 27 and macOS.
 
@@ -47,6 +48,7 @@ Built with Xcode 27; tested on iOS 27 (simulator and iPhone 14 Pro), watchOS 27 
 | `.liquidMorph(to:isPresented:)` | Apple's glass morph between any two views | [liquid morph](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/liquid-morph.md) |
 | `.glassFlex(stretch:follow:)` | the glass button's press and drag stretch, much further | [glass stretch](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/glass-stretch.md) |
 | `BoneSystem` | glass dump and tuning in SpringBoard and other system processes (simulator) | [system](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/system.md) |
+| `BoneWidget` | Liquid Glass behind your own widgets on the Home Screen | [widgets](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/widgets.md) |
 
 Full documentation: [Bone-27/docs](https://github.com/filipvabrousek/Bone/blob/main/Bone-27/docs/index.md).
 What changed: [CHANGELOG.md](CHANGELOG.md).
