@@ -3,11 +3,11 @@
 ## Install
 
 **Swift package.** In Xcode: File ▸ Add Package Dependencies…, enter
-`https://github.com/filipvabrousek/Bone`, pick the `main` branch, add the **Bone** library to your
+`https://github.com/filipvabrousek/Bone`, pick **Up to Next Major Version** from `1.0.0`, add the **Bone** library to your
 app target, then `import Bone`. Or in a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/filipvabrousek/Bone", branch: "main")
+.package(url: "https://github.com/filipvabrousek/Bone", from: "1.0.0")
 ```
 
 **Or copy the files:** every file in `library/` into a folder of your project, added to all targets

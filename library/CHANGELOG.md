@@ -1,11 +1,21 @@
 # Changelog
 
 All notable changes to the Bone library (`library/`). The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bone has no version numbers yet, so
-entries are grouped by date; commit links point to
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Bone follows
+[Semantic Versioning](https://semver.org) from 1.0.0 on: a renamed or removed public API means a
+new major version. Entries before 1.0.0 are grouped by date; commit links point to
 [github.com/filipvabrousek/Bone](https://github.com/filipvabrousek/Bone).
 
 Research / simulator use only – Bone uses private API and never belongs in an App Store build.
+
+## [1.0.0] – 2026-12-17
+
+The first tagged release: everything listed below, from the first commit to 2026-12-10. Add Bone
+with `.package(url: "https://github.com/filipvabrousek/Bone", from: "1.0.0")`.
+
+### Changed
+- Install docs use the version (`from: "1.0.0"`, Up to Next Major Version) instead of the `main`
+  branch.
 
 ## 2026-12-10
 

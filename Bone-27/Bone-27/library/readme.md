@@ -4,7 +4,7 @@ Research toolkit for looking underneath SwiftUI: the UIKit views and Core Animat
 renders into, the private Liquid Glass filter and its shaders, and the AnimationKit engine that
 animates the glass.
 
-**Install:** add the Swift package `https://github.com/filipvabrousek/Bone` (branch `main`) and
+**Install:** add the Swift package `https://github.com/filipvabrousek/Bone` (Up to Next Major Version from `1.0.0`) and
 `import Bone` – or copy this folder into your project and add it to all targets.
 
 ![The system's glass button stretched 6× by .glassFlex while dragged, stock on the left](https://raw.githubusercontent.com/filipvabrousek/Bone/main/Bone-27/captures/glass-flex.png)

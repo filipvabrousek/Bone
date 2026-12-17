@@ -18,7 +18,7 @@ reimplementation.
 ## Get started
 
 Add the Swift package – in Xcode, File ▸ Add Package Dependencies… with
-`https://github.com/filipvabrousek/Bone`, branch `main` – and `import Bone`. Or copy every file in
+`https://github.com/filipvabrousek/Bone`, Up to Next Major Version from `1.0.0` – and `import Bone`. Or copy every file in
 [`library/`](library) into a folder of your project and add them to all targets.
 
 ```swift
